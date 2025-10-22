@@ -14,7 +14,7 @@ const FeaturedSellers = () => {
                 <div className="flex flex-col items-center p-6 bg-white rounded-lg shadow-md text-center">
                     <div className="avatar mb-4">
                         <div className="w-24 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
-                            <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg" />
+                            <img src="https://images.pexels.com/photos/2180780/pexels-photo-2180780.jpeg" />
                         </div>
                     </div>
                     <h3 className="text-xl font-bold">Creative Crafts</h3>
@@ -26,7 +26,7 @@ const FeaturedSellers = () => {
                 <div className="flex flex-col items-center p-6 bg-white rounded-lg shadow-md text-center">
                     <div className="avatar mb-4">
                         <div className="w-24 rounded-full ring ring-secondary ring-offset-base-100 ring-offset-2">
-                            <img src="https://img.daisyui.com/images/stock/photo-1507003211169-0a1dd7228f2d.jpg" />
+                            <img src="https://images.pexels.com/photos/1769735/pexels-photo-1769735.jpeg" />
                         </div>
                     </div>
                     <h3 className="text-xl font-bold">ToyTech Innovators</h3>
@@ -38,10 +38,10 @@ const FeaturedSellers = () => {
                 <div className="flex flex-col items-center p-6 bg-white rounded-lg shadow-md text-center">
                     <div className="avatar mb-4">
                         <div className="w-24 rounded-full ring ring-accent ring-offset-base-100 ring-offset-2">
-                            <img src="https://img.daisyui.com/images/stock/photo-1494790108377-be9c29b29330.jpg" />
+                            <img src="https://images.pexels.com/photos/339696/pexels-photo-339696.jpeg" />
                         </div>
                     </div>
-                    <h3 className="text-xl font-bold">Plushie Pals</h3>
+                    <h3 className="text-xl font-bold">MR NIROB ISLAM</h3>
                     <p className="text-gray-500 text-sm mb-3">Soft & Cuddly Toys</p>
                     <p className="font-semibold">Rating : ⭐⭐⭐⭐⭐</p>
                 </div>

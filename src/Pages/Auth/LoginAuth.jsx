@@ -1,37 +1,32 @@
 // src/pages/Login.jsx
 
 import { useContext, useState } from 'react';
-// --- এই লাইনটি ঠিক করা হয়েছে ---
 import { Link, useLocation, useNavigate } from 'react-router'; 
-import toast from 'react-hot-toast';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { FaGoogle } from 'react-icons/fa'; // Google আইকন
 import { Helmet } from 'react-helmet';
 import { auth } from './../../Firebase/firebase.config';
 import { AuthContext } from '../../Contexts/AuthContext';
+import { toast } from 'react-toastify';
 
 const LoginAuth = () => {
     const { signIn, setLoading } = useContext(AuthContext);
     const [error, setError] = useState('');
     
-    // --- ইমেইলের জন্য স্টেট যোগ করা ---
     const [email, setEmail] = useState(''); 
     
     const navigate = useNavigate();
     const location = useLocation();
 
-    // ইউজার যে পেজ থেকে লগইন পেজে এসেছে, লগইন শেষে তাকে সেখানেই ফেরত পাঠানো হবে
     const from = location.state?.from?.pathname || '/';
 
-    // ইমেইল/পাসওয়ার্ড দিয়ে লগইন
     const handleLogin = (e) => {
         e.preventDefault();
         const form = e.target;
         const password = form.password.value;
 
-        setError(''); // এরর রিসেট
+        setError('');
 
-        // --- signIn-এ 'email' স্টেট ব্যবহার করা ---
         signIn(email, password) 
             .then(result => {
                 const user = result.user;
@@ -46,7 +41,6 @@ const LoginAuth = () => {
             });
     };
 
-    // গুগল দিয়ে লগইন (এটি অপরিবর্তিত)
     const handleGoogleSignIn = () => {
         const provider = new GoogleAuthProvider();
         setLoading(true);
@@ -93,9 +87,9 @@ const LoginAuth = () => {
                         <input type="password" name="password" placeholder="Password" className="input input-bordered w-full" required />
                     </div>
 
-                    {/* Forget Password চ্যালেঞ্জের লিঙ্ক */}
+                    {/* Forget Password*/}
                     <label className="label">
-                        {/* --- লিঙ্কে 'email' স্টেট পাস করা --- */}
+                        {/* --- email--- */}
                         <Link 
                             to="/forget-password" 
                             state={{ email: email }}
@@ -105,7 +99,6 @@ const LoginAuth = () => {
                         </Link>
                     </label>
 
-                    {/* এরর মেসেজ */}
                     {error && <label className="label"><span className="label-text-alt text-red-500">{error}</span></label>}
 
                     <div className="form-control mt-6">
@@ -118,7 +111,7 @@ const LoginAuth = () => {
                     
                     <div className="divider">OR</div>
                     
-                    {/* গুগল লগইন বাটন */}
+                    {/* google */}
                     <button 
                         type="button" 
                         onClick={handleGoogleSignIn} 

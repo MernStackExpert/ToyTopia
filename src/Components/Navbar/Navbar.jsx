@@ -1,7 +1,7 @@
 import React, { use } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../../Contexts/AuthContext";
-import toast from "daisyui/components/toast";
+import { toast } from "react-toastify";
 const Navbar = () => {
 
   const {user, loading, logOut} = use(AuthContext)
@@ -18,6 +18,7 @@ const Navbar = () => {
 
     // ৩. লগআউট হ্যান্ডলার তৈরি করুন
     const handleLogout = () => {
+
         logOut()
             .then(() => {
                 toast.success('Logged out successfully!');

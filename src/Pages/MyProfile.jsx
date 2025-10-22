@@ -1,9 +1,10 @@
 // src/pages/MyProfile.jsx
 
 import { useContext } from 'react';
-import toast from 'react-hot-toast';
+
 import { AuthContext } from '../Contexts/AuthContext'; 
 import { Helmet } from 'react-helmet'; 
+import { toast } from 'react-toastify';
 
 const MyProfile = () => {
     const { user, updateUserProfile } = useContext(AuthContext);
@@ -16,10 +17,9 @@ const MyProfile = () => {
         const photoURL = form.photoURL.value;
 
         updateUserProfile(name, photoURL)
-            .then(() => {
+            .then(() => {    
+
                 toast.success('Profile Updated Successfully!');
-                
-               
                 window.location.reload(); 
             })
             .catch(error => {

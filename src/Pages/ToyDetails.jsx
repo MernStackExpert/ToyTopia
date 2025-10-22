@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useParams } from 'react-router';
 import NotFound from './NotFound';
+import { toast } from 'react-toastify';
  // successful message দেখানোর জন্য
 
 const ToyDetails = () => {
@@ -34,7 +35,7 @@ const ToyDetails = () => {
         
         // রিকোয়ারমেন্ট অনুযায়ী: কোনো ডেটা সেভ করার দরকার নেই
         // শুধু একটি সফল বার্তা দেখান
-        alert('Your request has been submitted successfully!');
+        toast('Your request has been submitted successfully!');
         
         // ফর্মটি রিসেট করুন
         e.target.reset();
@@ -62,7 +63,7 @@ const ToyDetails = () => {
             </Helmet>
 
             {/* খেলনার বিস্তারিত তথ্য */}
-            <div className="card lg:card-side bg-base-100 shadow-xl border">
+            <div className="card lg:card-side bg-base-100 shadow-xl border border-gray-200">
                 <figure className="lg:w-1/2 p-6 bg-gray-100">
                     <img src={pictureURL} alt={toyName} className="rounded-lg object-contain h-full w-full max-h-[500px]" />
                 </figure>
@@ -88,16 +89,16 @@ const ToyDetails = () => {
                 <p className="text-center text-gray-600 mb-6">Submit your info and our local seller will get in touch!</p>
                 <form onSubmit={handleTryNowSubmit}>
                     <div className="form-control">
-                        <label className="label">
+                        <label className="label ">
                             <span className="label-text">Your Name</span>
                         </label>
-                        <input type="text" name="name" placeholder="Enter your name" className="input input-bordered" required />
+                        <input type="text" name="name" placeholder="Enter your name" className="input input-bordered ml-2" required />
                     </div>
                     <div className="form-control mt-4">
                         <label className="label">
                             <span className="label-text">Your Email</span>
                         </label>
-                        <input type="email" name="email" placeholder="Enter your email" className="input input-bordered" required />
+                        <input type="email" name="email" placeholder="Enter your email" className="input input-bordered ml-2" required />
                     </div>
                     <div className="form-control mt-6">
                         <button type="submit" className="btn btn-primary btn-block">Try Now</button>

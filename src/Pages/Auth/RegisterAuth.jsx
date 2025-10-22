@@ -2,13 +2,13 @@
 
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import toast from "react-hot-toast";
-import { FaEye, FaEyeSlash } from "react-icons/fa"; // চ্যালেঞ্জের জন্য আইকন
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa"; // চ্যালেঞ্জের জন্য আইকন
 import { AuthContext } from "../../Contexts/AuthContext";
 import { Helmet } from "react-helmet";
+import { toast } from "react-toastify";
 
 const RegisterAuth = () => {
-  const { createUser, updateUserProfile } = useContext(AuthContext);
+  const { createUser, updateUserProfile , googleSignIn } = useContext(AuthContext);
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false); // চ্যালেঞ্জের জন্য স্টেট
@@ -63,78 +63,128 @@ const RegisterAuth = () => {
       });
   };
 
+  const handleGoogleRegister = () => {
+ setError(''); // আগের এরর মুছে ফেলুন 
+googleSignIn()
+.then(result => {
+ const user = result.user;
+ console.log('Google User:', user);
+  toast.success('Registration Successful with Google!');
+  navigate('/'); // সফল হলে হোম পেজে পাঠান
+ })
+ .catch(err => {
+  console.error('Google Sign-In Error:', err);
+  setError(err.message);
+  toast.error(err.message);
+ });
+ };
   return (
     <div className="hero min-h-screen bg-base-200">
       <Helmet>
         <title>ToyTopia | Register</title>
       </Helmet>
-     <div className="hero bg-base-200 min-h-screen">
-  <div className="hero-content flex-col lg:flex-row-reverse">
-    <div className="text-center lg:text-left">
-      <h1 className="text-5xl font-bold">Register Now!</h1>
-      <p className="py-6">
-        Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem
-        quasi. In deleniti eaque aut repudiandae et a id nisi.
-      </p>
-    </div>
-    <div className="card bg-base-100 w-full max-w-120  shrink-0 shadow-2xl">
-      <div className="card-body">
-        <form onSubmit={handleRegister} className="card-body">
-                    <h1 className="text-3xl font-bold text-center">Register Now!</h1>
-                    
-                    <div className="form-control">
-                        <label className="label"><span className="label-text">Name</span></label>
-                        <input type="text" name="name" placeholder="Your Name" className="input input-bordered w-full" required />
-                    </div>
-                    <div className="form-control">
-                        <label className="label"><span className="label-text">Email</span></label>
-                        <input type="email" name="email" placeholder="Your Email" className="input input-bordered w-full" required />
-                    </div>
-                    <div className="form-control">
-                        <label className="label"><span className="label-text">Photo URL</span></label>
-                        <input type="text" name="photoURL" placeholder="Photo URL" className="input input-bordered w-full" required />
-                    </div>
-                    
-                    {/* পাসওয়ার্ড ফিল্ড (Show/Hide চ্যালেঞ্জ) */}
-                    <div className="form-control relative">
-                        <label className="label"><span className="label-text">Password</span></label>
-                        <input 
-                            type={showPassword ? "text" : "password"} 
-                            name="password" 
-                            placeholder="Password" 
-                            className="input input-bordered w-full" 
-                            required 
-                        />
-                        <span 
-                            className="absolute top-9 right-4 cursor-pointer" 
-                            onClick={() => setShowPassword(!showPassword)}
-                        >
-                            {showPassword ? <FaEyeSlash /> : <FaEye />}
-                        </span>
-                    </div>
-
-                    {/* এরর মেসেজ */}
-                    {error && <label className="label"><span className="label-text-alt text-red-500">{error}</span></label>}
-
-                    <div className="form-control mt-6">
-                        <button type="submit" className="btn btn-primary w-full">Register</button>
-                    </div>
-
-                    <p className="text-center mt-4">
-                        Already have an account? <Link to="/login" className="link link-primary">Login</Link>
-                    </p>
-                    
-                    {/* Google Login (পরে যোগ করুন) */}
-                    {/* <div className="divider">OR</div>
-                    <button type... >Sign in with Google</button> */}
-                </form>
+      <div className="hero bg-base-200 min-h-screen">
+        <div className="hero-content flex-col lg:flex-row-reverse">
+          <div className="text-center lg:text-left">
+            <h1 className="text-5xl font-bold">Register Now!</h1>
+            <p className="py-6">
+              Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda
+              excepturi exercitationem quasi. In deleniti eaque aut repudiandae
+              et a id nisi.
+            </p>
+          </div>
+          <div className="card bg-base-100 w-full max-w-120  shrink-0 shadow-2xl">
+            <div className="card-body">
+              <form onSubmit={handleRegister} className="card-body">
+                <h1 className="text-3xl font-bold text-center">
+                  Register Now!
+                </h1>
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text">Name</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    className="input input-bordered w-full"
+                    required
+                  />
+                </div>
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text">Email</span>
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    className="input input-bordered w-full"
+                    required
+                  />
+                </div>
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text">Photo URL</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="photoURL"
+                    placeholder="Photo URL"
+                    className="input input-bordered w-full"
+                    required
+                  />
+                </div>
+                {/* পাসওয়ার্ড ফিল্ড (Show/Hide চ্যালেঞ্জ) */}
+                <div className="form-control relative">
+                  <label className="label">
+                    <span className="label-text">Password</span>
+                  </label>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    placeholder="Password"
+                    className="input input-bordered w-full"
+                    required
+                  />
+                  <span
+                    className="absolute top-9 right-4 cursor-pointer"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                  </span>
+                </div>
+                {/* এরর মেসেজ */}
+                {error && (
+                  <label className="label">
+                    <span className="label-text-alt text-red-500">{error}</span>
+                  </label>
+                )}
+                <div className="form-control mt-6">
+                  <button type="submit" className="btn btn-primary w-full">
+                    Register
+                  </button>
+                </div>
+                <p className="text-center mt-4">
+                  Already have an account?{" "}
+                  <Link to="/login" className="link link-primary">
+                    Login
+                  </Link>
+                </p>
+                {/* Google Login (পরে যোগ করুন) */}
+                <div className="divider">OR</div>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-primary"
+                  onClick={handleGoogleRegister}
+                >
+                  <FaGoogle className="mr-2" /> Register with Google
+                </button>{" "}
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</div>
-
-
-
     </div>
   );
 };

@@ -2,7 +2,7 @@
 
 const ShopByCategory = () => {
     return (
-        <div className="my-16 md:my-24 container mx-auto px-4">
+        <div data-aos="fade-left" className="my-16 md:my-24 container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">Shop by Category</h2>
             <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
                 Find the perfect toy by browsing our most popular categories.

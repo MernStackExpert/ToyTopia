@@ -8,6 +8,7 @@ import PrivetRoute from "./PrivetRoute";
 import MyProfile from "../Pages/MyProfile";
 import ForgetPassword from "../Pages/ForgetPassword";
 import NotFound from "../Pages/NotFound";
+import Community from "../Pages/Community";
 export const route = createBrowserRouter([
   {
     path: "/",
@@ -44,6 +45,14 @@ export const route = createBrowserRouter([
       {
         path: "/forget-password",
         Component: ForgetPassword,
+      },
+      {
+        path: "/community",
+        element: (
+          <PrivetRoute>
+            <Community />
+          </PrivetRoute>
+        ),
       },
       {
         path: "*",

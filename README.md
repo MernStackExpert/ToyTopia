@@ -13,3 +13,7 @@ A vibrant online marketplace for kids' toys from local sellers.
 * Responsive UI with JSON data & AOS animation
 
 ---
+
+## Tech Stack
+
+React | Vite | React-Router | Firebase | Tailwind CSS | daisyUI

@@ -3,36 +3,45 @@ import { Link, NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../../Contexts/AuthContext";
 import { toast } from "react-toastify";
 const Navbar = () => {
+  const { user, loading, logOut } = use(AuthContext);
 
-  const {user, loading, logOut} = use(AuthContext)
+  console.log(user);
 
-  console.log(user)
-  
-  const links = <>
-  
-  <NavLink to={"/"}>Home</NavLink>
-  <NavLink to={"/my-profile"}>My Profile</NavLink>
-  </>
+  const links = (
+    <>
+      <NavLink to={"/"}>Home</NavLink>
+      {user && (
+        <>
+          <NavLink to="/my-profile">My Profile</NavLink>
+
+          <NavLink to="/community">Community</NavLink>
+        </>
+      )}
+    </>
+  );
 
   const navigate = useNavigate();
 
-    // ৩. লগআউট হ্যান্ডলার তৈরি করুন
-    const handleLogout = () => {
-
-        logOut()
-            .then(() => {
-                toast.success('Logged out successfully!');
-                // লগআউট করার পর ইউজারকে লগইন পেজে বা হোম পেজে পাঠিয়ে দিন
-                navigate('/login'); 
-            })
-            .catch(error => {
-                console.error(error);
-                toast.error(error.message);
-            });
-    };
+  // ৩. লগআউট হ্যান্ডলার তৈরি করুন
+  const handleLogout = () => {
+    logOut()
+      .then(() => {
+        toast.success("Logged out successfully!");
+        // লগআউট করার পর ইউজারকে লগইন পেজে বা হোম পেজে পাঠিয়ে দিন
+        navigate("/login");
+      })
+      .catch((error) => {
+        console.error(error);
+        toast.error(error.message);
+      });
+  };
 
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div
+      className="navbar bg-base-100 shadow-lg sticky top-0 z-50 container mx-auto rounded-b-lg"
+      data-aos="fade-down" 
+      data-aos-duration="1000"
+    >
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -56,9 +65,7 @@ const Navbar = () => {
             tabIndex="-1"
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow font-bold space-y-3"
           >
-           {
-            links
-           }
+            {links}
           </ul>
         </div>
         <a className="btn btn-ghost text-xl">ToyTopia</a>
@@ -66,49 +73,45 @@ const Navbar = () => {
 
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-bold space-x-5">
-          {
-            links
-           }
+          {links}
         </ul>
       </div>
       <div className="navbar-end">
+        {loading ? (
+          <span className="loading loading-sm"></span>
+        ) : user ? (
+          <div className="flex items-center gap-3">
+            <div
+              className="tooltip tooltip-bottom"
+              data-tip={user.displayName || "User Name"}
+            >
+              <div className="avatar">
+                <div className="w-10 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                  <img
+                    src={
+                      user.photoURL ||
+                      "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"
+                    }
+                    alt={user.displayName}
+                  />
+                </div>
+              </div>
+            </div>
 
-        {
-                    loading ? (
-                   
-                        <span className="loading loading-sm"></span>
-
-                    ) : user ? (
-                       
-                        <div className="flex items-center gap-3">
-                           
-                            <div className="tooltip tooltip-bottom" data-tip={user.displayName || 'User Name'}>
-                                <div className="avatar">
-                                    <div className="w-10 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
-                                        <img 
-                                            src={user.photoURL || "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg"} 
-                                            alt={user.displayName} 
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                          
-                            <Link to={"/login"}
-                                onClick={handleLogout} 
-                                className="btn btn-sm btn-outline"
-                            >
-                                Logout
-                            </Link>
-                        </div>
-
-                    ) : (
-                        // যদি ইউজার লগইন করা না থাকে
-                        <Link to="/login" className="btn btn-sm btn-primary">
-                            Login
-                        </Link>
-                    )
-                }
-        
+            <Link
+              to={"/login"}
+              onClick={handleLogout}
+              className="btn btn-sm btn-outline"
+            >
+              Logout
+            </Link>
+          </div>
+        ) : (
+          // যদি ইউজার লগইন করা না থাকে
+          <Link to="/login" className="btn btn-sm btn-primary">
+            Login
+          </Link>
+        )}
       </div>
     </div>
   );

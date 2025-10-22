@@ -21,7 +21,7 @@ const NotFound = () => {
 
       <h1 className="text-5xl md:text-7xl font-bold text-primary mb-4">404</h1>
       <p className="text-xl md:text-3xl font-semibold text-base-content mb-6">
-        Oops! The toy you're looking for seems to be lost in space.
+        Oops! The Page is Not Found.
       </p>
       <p className="text-lg text-gray-500 mb-8 max-w-md">
         We can't find the page you requested. Maybe it moved, or you typed the wrong address?

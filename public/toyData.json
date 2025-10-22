@@ -1,0 +1,110 @@
+[
+  {
+    "toyId": 1,
+    "toyName": "Lego Classic Bricks",
+    "sellerName": "Toys R Us Local",
+    "sellerEmail": "contact@toysruslocal.com",
+    "price": 49.99,
+    "rating": 4.7,
+    "availableQuantity": 75,
+    "description": "A timeless set of colorful Lego bricks that encourages creativity and problem-solving. Kids can build anything they imagine, from houses to vehicles.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2016/03/31/20/11/lego-1297582_1280.png",
+    "subCategory": "Building Blocks"
+  },
+  {
+    "toyId": 2,
+    "toyName": "Remote Control Car Racer",
+    "sellerName": "Speedy Toys",
+    "sellerEmail": "sales@speedytoys.com",
+    "price": 69.99,
+    "rating": 4.5,
+    "availableQuantity": 50,
+    "description": "A high-speed remote-controlled racing car with rechargeable batteries and durable wheels for smooth driving on all surfaces.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2016/03/27/19/40/toy-1280971_1280.jpg",
+    "subCategory": "Remote Control"
+  },
+  {
+    "toyId": 3,
+    "toyName": "Barbie Dreamhouse Doll Set",
+    "sellerName": "ToyZone",
+    "sellerEmail": "info@toyzone.com",
+    "price": 89.99,
+    "rating": 4.8,
+    "availableQuantity": 35,
+    "description": "A luxury Barbie Dreamhouse set with accessories, furniture, and dolls to inspire imaginative play.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2014/11/22/19/36/barbie-541972_1280.jpg",
+    "subCategory": "Dolls & Accessories"
+  },
+  {
+    "toyId": 4,
+    "toyName": "Hot Wheels Mega Track Set",
+    "sellerName": "Racer Toys",
+    "sellerEmail": "support@racertoys.com",
+    "price": 59.99,
+    "rating": 4.6,
+    "availableQuantity": 60,
+    "description": "An ultimate Hot Wheels track set with loops and jump ramps for an exciting racing experience.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2015/11/16/16/28/toy-car-1044911_1280.jpg",
+    "subCategory": "Vehicles"
+  },
+  {
+    "toyId": 5,
+    "toyName": "Teddy Bear Plush Toy",
+    "sellerName": "Cuddle Corner",
+    "sellerEmail": "hello@cuddlecorner.com",
+    "price": 24.99,
+    "rating": 4.9,
+    "availableQuantity": 120,
+    "description": "A soft, cuddly teddy bear plush perfect for gifting and comforting your little one.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2016/03/27/21/16/bear-1284388_1280.jpg",
+    "subCategory": "Soft Toys"
+  },
+  {
+    "toyId": 6,
+    "toyName": "Nerf Elite Blaster Gun",
+    "sellerName": "ActionPlay",
+    "sellerEmail": "support@actionplay.com",
+    "price": 39.99,
+    "rating": 4.4,
+    "availableQuantity": 90,
+    "description": "Powerful foam dart blaster with long-range shooting and quick reload action.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2017/01/06/19/15/nerf-1953339_1280.jpg",
+    "subCategory": "Guns & Action Toys"
+  },
+  {
+    "toyId": 7,
+    "toyName": "Wooden Train Set",
+    "sellerName": "Classic Kids Store",
+    "sellerEmail": "info@classickids.com",
+    "price": 34.99,
+    "rating": 4.6,
+    "availableQuantity": 80,
+    "description": "A beautiful wooden train set that includes tracks, engines, and carriages for endless fun.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2014/11/21/17/05/train-540498_1280.jpg",
+    "subCategory": "Classic Toys"
+  },
+  {
+    "toyId": 8,
+    "toyName": "Spider-Man Action Figure",
+    "sellerName": "HeroMart",
+    "sellerEmail": "sales@heromart.com",
+    "price": 29.99,
+    "rating": 4.8,
+    "availableQuantity": 95,
+    "description": "A detailed 12-inch Spider-Man action figure with flexible joints and web accessories.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2016/08/23/19/26/spiderman-1612571_1280.jpg",
+    "subCategory": "Action Figures"
+  },
+  {
+    "toyId": 9,
+    "toyName": "Play-Doh Fun Factory Set",
+    "sellerName": "Creative Kids",
+    "sellerEmail": "info@creativekids.com",
+    "price": 19.99,
+    "rating": 4.3,
+    "availableQuantity": 110,
+    "description": "A creative dough set with molds, rollers, and cutters to make fun shapes and characters.",
+    "pictureURL": "https://cdn.pixabay.com/photo/2016/02/19/11/53/play-doh-1207106_1280.jpg",
+    "subCategory": "Arts & Crafts"
+  }
+]

@@ -3,7 +3,7 @@
 import { useContext } from 'react';
 
 import { AuthContext } from '../Contexts/AuthContext'; 
-import { Helmet } from 'react-helmet'; 
+// import { Helmet } from 'react-helmet'; 
 import { toast } from 'react-toastify';
 const MyProfile = () => {
     const { user, updateUserProfile } = useContext(AuthContext);
@@ -37,11 +37,10 @@ const MyProfile = () => {
 
     return (
         <div className="container mx-auto px-4 my-12 min-h-[calc(100vh-300px)]">
-            <Helmet>
+           
                 <title>ToyTopia | My Profile</title>
-            </Helmet>
+          
 
-            {/* --- অ্যানিমেশন ১: পুরো প্রোফাইল কার্ডটি (Fade In) --- */}
             <div 
                 className="max-w-2xl mx-auto bg-base-100 shadow-xl border rounded-lg p-8"
                 data-aos="fade-in"

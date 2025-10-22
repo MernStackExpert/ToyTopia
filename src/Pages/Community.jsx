@@ -2,23 +2,20 @@
 
 import { useContext } from 'react';
 import { AuthContext } from '../Contexts/AuthContext';
-import { Helmet } from 'react-helmet';
- // আপনার AuthContext-এর পাথ
+// import { Helmet } from 'react-helmet';
 const Community = () => {
-    // ইউজারের নাম দেখানোর জন্য user অবজেক্টটি নিলাম
     const { user } = useContext(AuthContext);
 
     return (
         <div className="container mx-auto px-4 my-12 min-h-[calc(100vh-300px)]">
-            <Helmet>
+           
                 <title>ToyTopia | Community Hub</title>
-            </Helmet>
+            
 
-            {/* --- অ্যানিমেশন ১: হেডার (উপর থেকে নিচে) --- */}
             <div 
                 className="text-center bg-base-200 p-10 rounded-lg shadow-lg mb-12"
-                data-aos="fade-down" // <-- AOS অ্যাট্রিবিউট
-                data-aos-duration="1000" // (ঐচ্ছিক) ১ সেকেন্ড
+                data-aos="fade-down"
+                data-aos-duration="1000" 
             >
                 <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
                     Welcome to the ToyTopia Community!
@@ -29,14 +26,12 @@ const Community = () => {
                 </p>
             </div>
 
-            {/* ডামি কমিউনিটি কন্টেন্ট */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
-                {/* --- অ্যানিমেশন ২: কার্ড ১ (নিচ থেকে উপরে) --- */}
                 <div 
-                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2"
-                    data-aos="fade-up" // <-- AOS অ্যাট্রিবিউট
-                    data-aos-delay="100" // (ঐচ্ছিক) ১০০ms পরে আসবে
+                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2 border-gray-200"
+                    data-aos="fade-up"
+                    data-aos-delay="100" 
                 >
                     <div className="card-body">
                         <h3 className="card-title text-2xl">Discussion Forums</h3>
@@ -47,11 +42,10 @@ const Community = () => {
                     </div>
                 </div>
 
-                {/* --- অ্যানিমেশন ৩: কার্ড ২ (নিচ থেকে উপরে) --- */}
                 <div 
-                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2"
-                    data-aos="fade-up" // <-- AOS অ্যাট্রিবিউট
-                    data-aos-delay="200" // (ঐচ্ছিক) ২০০ms পরে আসবে
+                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2 border-gray-200"
+                    data-aos="fade-up" 
+                    data-aos-delay="200"
                 >
                     <div className="card-body">
                         <h3 className="card-title text-2xl">Upcoming Events</h3>
@@ -62,11 +56,10 @@ const Community = () => {
                     </div>
                 </div>
 
-                {/* --- অ্যানিমেশন ৪: কার্ড ৩ (নিচ থেকে উপরে) --- */}
                 <div 
-                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2"
-                    data-aos="fade-up" // <-- AOS অ্যাট্রিবিউট
-                    data-aos-delay="300" // (ঐচ্ছিক) ৩০০ms পরে আসবে
+                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2 border-gray-200"
+                    data-aos="fade-up" 
+                    data-aos-delay="300"
                 >
                     <div className="card-body">
                         <h3 className="card-title text-2xl">Seller Spotlight</h3>

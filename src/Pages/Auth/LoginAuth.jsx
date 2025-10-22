@@ -4,7 +4,7 @@ import { useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router'; 
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { FaGoogle } from 'react-icons/fa'; // Google আইকন
-import { Helmet } from 'react-helmet';
+// import { Helmet } from 'react-helmet';
 import { auth } from './../../Firebase/firebase.config';
 import { AuthContext } from '../../Contexts/AuthContext';
 import { toast } from 'react-toastify';
@@ -61,9 +61,7 @@ const LoginAuth = () => {
 
     return (
         <div className="hero min-h-screen bg-base-200">
-            <Helmet>
                 <title>ToyTopia | Login</title>
-            </Helmet>
             <div className="card w-full max-w-md shadow-2xl bg-base-100">
                 <form onSubmit={handleLogin} className="card-body">
                     <h1 className="text-3xl font-bold text-center">Login Now!</h1>

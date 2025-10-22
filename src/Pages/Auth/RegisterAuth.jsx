@@ -4,7 +4,7 @@ import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa"; // চ্যালেঞ্জের জন্য আইকন
 import { AuthContext } from "../../Contexts/AuthContext";
-import { Helmet } from "react-helmet";
+// import { Helmet } from "react-helmet";
 import { toast } from "react-toastify";
 
 const RegisterAuth = () => {
@@ -80,9 +80,7 @@ googleSignIn()
  };
   return (
     <div className="hero min-h-screen bg-base-200">
-      <Helmet>
         <title>ToyTopia | Register</title>
-      </Helmet>
       <div className="hero bg-base-200 min-h-screen">
         <div className="hero-content flex-col lg:flex-row-reverse">
           <div className="text-center lg:text-left">

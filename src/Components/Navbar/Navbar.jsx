@@ -10,9 +10,9 @@ const Navbar = () => {
   const links = (
     <>
       <NavLink to={"/"}>Home</NavLink>
+       <NavLink to="/my-profile">My Profile</NavLink>
       {user && (
         <>
-          <NavLink to="/my-profile">My Profile</NavLink>
 
           <NavLink to="/community">Community</NavLink>
         </>

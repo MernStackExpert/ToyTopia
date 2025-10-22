@@ -1,17 +1,16 @@
 // src/pages/ForgetPassword.jsx
 
 import { useContext } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import toast from 'react-hot-toast';
 import { AuthContext } from '../Contexts/AuthContext';
-import { Helmet } from 'react-helmet';
+
 
 const ForgetPassword = () => {
     const { resetPassword, setLoading } = useContext(AuthContext);
     const location = useLocation();
-    const Navigate = useNavigate();
 
-    // Login পেজ থেকে পাস করা ইমেইলটি নিন (চ্যালেঞ্জ)
+
     const emailFromLogin = location.state?.email || '';
 
     const handlePasswordReset = (e) => {
@@ -29,12 +28,9 @@ const ForgetPassword = () => {
                 toast.success('Password reset link has been sent to your email!');
                 setLoading(false);
                 
-                // রিকোয়ারমেন্ট: ইউজারকে Gmail-এ রিডাইরেক্ট করুন
-                // এটি একটি বাহ্যিক লিঙ্ক, তাই window.location.href ব্যবহার করুন
                 window.location.href = 'https://mail.google.com/'; 
                 
-                // অথবা, ইউজারকে লগইন পেজে ফেরত পাঠান (এটি বেটার প্র্যাকটিস)
-                // navigate('/login');
+                
             })
             .catch(error => {
                 console.error(error);
@@ -45,9 +41,9 @@ const ForgetPassword = () => {
 
     return (
         <div className="hero min-h-screen bg-base-200">
-            <Helmet>
-                <title>ToyTopia | Reset Password</title>
-            </Helmet>
+            
+                <title>ToyTopia | Forget Password</title>
+            
             <div className="card w-full max-w-md shadow-2xl bg-base-100">
                 <form onSubmit={handlePasswordReset} className="card-body">
                     <h1 className="text-3xl font-bold text-center">Forgot Password</h1>
@@ -68,10 +64,14 @@ const ForgetPassword = () => {
                         />
                     </div>
                     
-                    <div className="form-control mt-6">
+                    <div className="form-control mt-6 flex justify-between items-center">
                         <button type="submit" className="btn btn-primary">
                             Send Reset Link
                         </button>
+
+                        <Link to={"/login"} type="submit" className="font-semibold text-indigo-600 hover:underline">
+                            Go To Login
+                        </Link>
                     </div>
                 </form>
             </div>

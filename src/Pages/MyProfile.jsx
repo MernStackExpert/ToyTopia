@@ -42,7 +42,7 @@ const MyProfile = () => {
           
 
             <div 
-                className="max-w-2xl mx-auto bg-base-100 shadow-xl border rounded-lg p-8"
+                className="max-w-2xl mx-auto bg-base-100 shadow-xl border rounded-lg p-8 border-gray-200"
                 data-aos="fade-in"
                 data-aos-duration="1000"
             >

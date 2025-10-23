@@ -10,10 +10,10 @@ const Navbar = () => {
   const links = (
     <>
       <NavLink to={"/"}>Home</NavLink>
-       <NavLink to="/my-profile">My Profile</NavLink>
+       
       {user && (
         <>
-
+          <NavLink to="/my-profile">My Profile</NavLink>
           <NavLink to="/community">Community</NavLink>
         </>
       )}
@@ -22,12 +22,10 @@ const Navbar = () => {
 
   const navigate = useNavigate();
 
-  // ৩. লগআউট হ্যান্ডলার তৈরি করুন
   const handleLogout = () => {
     logOut()
       .then(() => {
         toast.success("Logged out successfully!");
-        // লগআউট করার পর ইউজারকে লগইন পেজে বা হোম পেজে পাঠিয়ে দিন
         navigate("/login");
       })
       .catch((error) => {
@@ -38,7 +36,7 @@ const Navbar = () => {
 
   return (
     <div
-      className="navbar bg-base-100 shadow-lg sticky top-0 z-50 container mx-auto rounded-b-lg"
+      className="navbar bg-base-100 shadow-lg sticky top-0 z-50 max-w-7xl mx-auto rounded-b-lg"
       data-aos="fade-down" 
       data-aos-duration="1000"
     >
@@ -107,7 +105,6 @@ const Navbar = () => {
             </Link>
           </div>
         ) : (
-          // যদি ইউজার লগইন করা না থাকে
           <Link to="/login" className="btn btn-sm btn-primary">
             Login
           </Link>

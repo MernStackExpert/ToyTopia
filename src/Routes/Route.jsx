@@ -54,10 +54,10 @@ export const route = createBrowserRouter([
           </PrivetRoute>
         ),
       },
-      {
-        path: "*",
-        element: <NotFound />,
-      },
     ],
+  },
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);

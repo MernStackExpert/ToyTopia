@@ -29,8 +29,9 @@ const LoginAuth = () => {
 
         signIn(email, password) 
             .then(result => {
-                const user = result.user;
-                console.log(user);
+                result; // just amni likha rakha
+                // const user = result.user;
+                // console.log(user);
                 toast.success('Login Successful!');
                 navigate(from, { replace: true }); 
             })
@@ -46,8 +47,9 @@ const LoginAuth = () => {
         setLoading(true);
         signInWithPopup(auth, provider)
             .then(result => {
-                const user = result.user;
-                console.log(user);
+                result; // just amni likha rakha
+                // const user = result.user;
+                // console.log(user);
                 toast.success('Google Sign-In Successful!');
                 navigate(from, { replace: true });
             })

@@ -41,13 +41,14 @@ const RegisterAuth = () => {
     // Firebase-এ ইউজার তৈরি
     createUser(email, password)
       .then((result) => {
-        const loggedUser = result.user;
-        console.log(loggedUser);
+        result; // just amni likha rakha
+        // const loggedUser = result.user;
+        // console.log(loggedUser);
 
         // ইউজার প্রোফাইল (নাম ও ছবি) আপডেট করুন
         updateUserProfile(name, photoURL)
           .then(() => {
-            console.log("Profile updated!");
+            // console.log("Profile updated!");
             toast.success("Registration Successful!");
             navigate("/"); // হোম পেজে পাঠান
           })
@@ -67,8 +68,9 @@ const RegisterAuth = () => {
  setError(''); // আগের এরর মুছে ফেলুন 
 googleSignIn()
 .then(result => {
- const user = result.user;
- console.log('Google User:', user);
+  result; // just amni likha rakha
+//  const user = result.user;
+//  console.log('Google User:', user);
   toast.success('Registration Successful with Google!');
   navigate('/'); // সফল হলে হোম পেজে পাঠান
  })

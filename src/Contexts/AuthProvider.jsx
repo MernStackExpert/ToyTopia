@@ -65,7 +65,7 @@ const AuthProvider = ({ children }) => {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
-            console.log('Current User:', currentUser);
+            // console.log('Current User:', currentUser);
             setLoading(false); // লোডিং শেষ
         });
 

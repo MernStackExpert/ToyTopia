@@ -7,6 +7,7 @@ import { AuthContext } from "../../Contexts/AuthContext";
 // import { Helmet } from "react-helmet";
 import { toast } from "react-toastify";
 
+
 const RegisterAuth = () => {
   const { createUser, updateUserProfile , googleSignIn } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -26,14 +27,17 @@ const RegisterAuth = () => {
     // --- পাসওয়ার্ড ভ্যালিডেশন (রিকোয়ারমেন্ট) ---
     if (password.length < 6) {
       setError("Password must be at least 6 characters long.");
+      toast("Password must be at least 6 characters long.");
       return;
     }
     if (!/[A-Z]/.test(password)) {
       setError("Password must contain at least one uppercase letter.");
+      toast("Password must contain at least one uppercase letter.")
       return;
     }
     if (!/[a-z]/.test(password)) {
       setError("Password must contain at least one lowercase letter.");
+      toast("Password must contain at least one lowercase letter.");
       return;
     }
     // --- ভ্যালিডেশন শেষ ---
@@ -65,14 +69,14 @@ const RegisterAuth = () => {
   };
 
   const handleGoogleRegister = () => {
- setError(''); // আগের এরর মুছে ফেলুন 
+ setError(''); 
 googleSignIn()
 .then(result => {
   result; // just amni likha rakha
 //  const user = result.user;
 //  console.log('Google User:', user);
   toast.success('Registration Successful with Google!');
-  navigate('/'); // সফল হলে হোম পেজে পাঠান
+  navigate('/'); 
  })
  .catch(err => {
   console.error('Google Sign-In Error:', err);

@@ -18,7 +18,7 @@ const MyProfile = () => {
         updateUserProfile(name, photoURL)
             .then(() => {    
                 toast.success('Profile Updated Successfully!');
-                window.location.reload(); // পেজ রিলোড করে নতুন ডেটা দেখানোর জন্য
+                window.location.reload(); 
             })
             .catch(error => {
                 console.error(error);
@@ -27,7 +27,6 @@ const MyProfile = () => {
     };
 
     if (!user) {
-        // user লোড হওয়া পর্যন্ত একটি লোডিং স্পিনার দেখানো যেতে পারে
         return (
             <div className="flex justify-center items-center my-20 min-h-[calc(100vh-300px)]">
                 <span className="loading loading-lg loading-spinner text-primary"></span>
@@ -71,12 +70,11 @@ const MyProfile = () => {
                             type="text" 
                             name="name" 
                             placeholder="Enter your name" 
-                            className="input input-bordered w-full" // ml-2 ছিল, w-full করে দিলাম যাতে পুরো প্রস্থ নেয়
+                            className="input input-bordered w-full" 
                             defaultValue={user.displayName} 
                             required 
                         />
                     </div>
-                    {/* --- অ্যানিমেশন ৩: ফটো URL ইনপুট ফিল্ড (Fade Up) --- */}
                     <div className="form-control mt-4" data-aos="fade-up" data-aos-delay="200">
                         <label className="label">
                             <span className="label-text">New Photo URL</span>
@@ -85,12 +83,11 @@ const MyProfile = () => {
                             type="text" 
                             name="photoURL" 
                             placeholder="Enter new photo URL" 
-                            className="input input-bordered w-full" // ml-2 ছিল, w-full করে দিলাম
+                            className="input input-bordered w-full" 
                             defaultValue={user.photoURL}
                             required 
                         />
                     </div>
-                    {/* --- অ্যানিমেশন ৪: আপডেট বাটন (Fade Up) --- */}
                     <div className="form-control mt-6 flex justify-center items-center">
                         <button type="submit" className="btn btn-primary w-full max-w-xs">Update Profile</button> 
                     </div>

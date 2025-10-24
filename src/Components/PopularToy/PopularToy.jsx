@@ -32,7 +32,6 @@ const PopularToy = () => {
                 Check out the most loved toys in our collection, brought to you by local sellers.
             </p>
 
-            {/* খেলনার কার্ডগুলো গ্রিড আকারে দেখানো হচ্ছে */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {toys.map(toy => (
                     <ToyCard

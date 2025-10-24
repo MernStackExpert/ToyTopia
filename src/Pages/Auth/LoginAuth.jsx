@@ -3,8 +3,7 @@
 import { useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router'; 
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import { FaGoogle } from 'react-icons/fa'; // Google আইকন
-// import { Helmet } from 'react-helmet';
+import { FaGoogle } from 'react-icons/fa'; 
 import { auth } from './../../Firebase/firebase.config';
 import { AuthContext } from '../../Contexts/AuthContext';
 import { toast } from 'react-toastify';
@@ -76,7 +75,6 @@ const LoginAuth = () => {
                             placeholder="Your Email" 
                             className="input input-bordered w-full" 
                             required 
-                            // --- ইনপুটটিকে "কন্ট্রোল্ড" করা ---
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                         />

@@ -1,32 +1,27 @@
 import React from 'react';
-import { Link } from 'react-router'; // Internal লিঙ্কগুলোর জন্য
+import { Link } from 'react-router'; 
 
 const Footer = () => {
   return (
     <footer 
         className="footer sm:footer-horizontal bg-base-300 text-base-content p-10 mt-16"
-        data-aos="fade-up" // <-- অ্যানিমেশন যোগ করা হলো
+        data-aos="fade-up" 
         data-aos-duration="1000"
     >
       
-      {/* --- সেকশন ১: ব্র্যান্ডের নাম ও কপিরাইট --- */}
       <aside>
-        {/* আপনি এখানে লোগো <img /> ট্যাগও ব্যবহার করতে পারেন */}
         <p className="text-2xl font-bold text-primary">ToyTopia</p>
         <p>Your Local Toy Marketplace.<br/>© 2025 ToyTopia. All rights reserved.</p>
       </aside> 
       
-      {/* --- সেকশন ২: কুইক লিঙ্কস --- */}
       <nav>
         <h6 className="footer-title">Quick Links</h6>
         <Link to="/" className="link link-hover">Home</Link>
         <Link to="/my-profile" className="link link-hover">My Profile</Link>
         <Link to="/community" className="link link-hover">Community</Link>
-        {/* নিচের লিঙ্কগুলো ডামি, আপনি # দিয়ে রাখতে পারেন */}
         <a href="#" className="link link-hover">All Toys</a>
       </nav>
       
-      {/* --- সেকশন ৩: লিগ্যাল (অ্যাসাইনমেন্ট রিকোয়ারমেন্ট) --- */}
       <nav>
         <h6 className="footer-title">Support & Legal</h6>
         <a href="#" className="link link-hover">About Us</a>
@@ -35,7 +30,6 @@ const Footer = () => {
         <a href="#" className="link link-hover">Terms & Conditions</a>
       </nav>
 
-      {/* --- সেকশন ৪: সোশ্যাল (আপনার কোড থেকে) --- */}
       <nav>
         <h6 className="footer-title">Social</h6>
         <div className="grid grid-flow-col gap-4">

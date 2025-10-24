@@ -2,7 +2,7 @@
 
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa"; // চ্যালেঞ্জের জন্য আইকন
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 import { AuthContext } from "../../Contexts/AuthContext";
 // import { Helmet } from "react-helmet";
 import { toast } from "react-toastify";
@@ -12,7 +12,7 @@ const RegisterAuth = () => {
   const { createUser, updateUserProfile , googleSignIn } = useContext(AuthContext);
   const navigate = useNavigate();
   const [error, setError] = useState("");
-  const [showPassword, setShowPassword] = useState(false); // চ্যালেঞ্জের জন্য স্টেট
+  const [showPassword, setShowPassword] = useState(false); 
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -22,9 +22,8 @@ const RegisterAuth = () => {
     const photoURL = form.photoURL.value;
     const password = form.password.value;
 
-    setError(""); // আগের এরর মুছে ফেলুন
+    setError(""); 
 
-    // --- পাসওয়ার্ড ভ্যালিডেশন (রিকোয়ারমেন্ট) ---
     if (password.length < 6) {
       setError("Password must be at least 6 characters long.");
       toast("Password must be at least 6 characters long.");
@@ -40,21 +39,18 @@ const RegisterAuth = () => {
       toast("Password must contain at least one lowercase letter.");
       return;
     }
-    // --- ভ্যালিডেশন শেষ ---
 
-    // Firebase-এ ইউজার তৈরি
     createUser(email, password)
       .then((result) => {
         result; // just amni likha rakha
         // const loggedUser = result.user;
         // console.log(loggedUser);
 
-        // ইউজার প্রোফাইল (নাম ও ছবি) আপডেট করুন
         updateUserProfile(name, photoURL)
           .then(() => {
             // console.log("Profile updated!");
             toast.success("Registration Successful!");
-            navigate("/"); // হোম পেজে পাঠান
+            navigate("/"); 
           })
           .catch((profileError) => {
             console.error(profileError);
@@ -139,7 +135,6 @@ googleSignIn()
                     required
                   />
                 </div>
-                {/* পাসওয়ার্ড ফিল্ড (Show/Hide চ্যালেঞ্জ) */}
                 <div className="form-control relative">
                   <label className="label">
                     <span className="label-text">Password</span>
@@ -158,7 +153,6 @@ googleSignIn()
                     {showPassword ? <FaEyeSlash /> : <FaEye />}
                   </span>
                 </div>
-                {/* এরর মেসেজ */}
                 {error && (
                   <label className="label">
                     <span className="label-text-alt text-red-500">{error}</span>
@@ -175,7 +169,6 @@ googleSignIn()
                     Login
                   </Link>
                 </p>
-                {/* Google Login (পরে যোগ করুন) */}
                 <div className="divider">OR</div>
                 <button
                   type="button"

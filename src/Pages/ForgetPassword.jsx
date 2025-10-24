@@ -58,7 +58,6 @@ const ForgetPassword = () => {
                             name="email" 
                             placeholder="Your Email" 
                             className="input input-bordered ml-2" 
-                            // চ্যালেঞ্জ: Login পেজ থেকে আসা ইমেইলটি এখানে বসান
                             defaultValue={emailFromLogin} 
                             required 
                         />

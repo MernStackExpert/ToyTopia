@@ -9,12 +9,12 @@ const Navbar = () => {
 
   const links = (
     <>
-      <NavLink to={"/"}>Home</NavLink>
+      <NavLink className="hover:text-gray-500" to={"/"}>Home</NavLink>
        
       {user && (
         <>
-          <NavLink to="/my-profile">My Profile</NavLink>
-          <NavLink to="/community">Community</NavLink>
+          <NavLink className="hover:text-gray-500" to="/my-profile">My Profile</NavLink>
+          <NavLink className="hover:text-gray-500" to="/community">Community</NavLink>
         </>
       )}
     </>

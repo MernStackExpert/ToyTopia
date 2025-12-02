@@ -9,6 +9,8 @@ import MyProfile from "../Pages/MyProfile";
 import ForgetPassword from "../Pages/ForgetPassword";
 import NotFound from "../Pages/NotFound";
 import Community from "../Pages/Community";
+import AllToys from "../Pages/AllToys";
+import About from "../Pages/About";
 export const route = createBrowserRouter([
   {
     path: "/",
@@ -21,9 +23,8 @@ export const route = createBrowserRouter([
       {
         path: "/toy/:id",
         element: (
-          <PrivetRoute>
             <ToyDetails />
-          </PrivetRoute>
+         
         ),
       },
       {
@@ -53,6 +54,14 @@ export const route = createBrowserRouter([
             <Community />
           </PrivetRoute>
         ),
+      },
+      {
+        path: "/alltoys",
+        Component: AllToys
+      },
+      {
+        path: "/about",
+        Component: About
       },
     ],
   },

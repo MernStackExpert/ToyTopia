@@ -1,78 +1,74 @@
-// src/pages/Community.jsx
-
 import { useContext } from 'react';
 import { AuthContext } from '../Contexts/AuthContext';
-// import { Helmet } from 'react-helmet';
+import { FaUsers, FaCalendarAlt, FaStar } from 'react-icons/fa';
+
 const Community = () => {
-    const { user } = useContext(AuthContext);
+  const { user } = useContext(AuthContext);
 
-    return (
-        <div className="container mx-auto px-4 my-12 min-h-[calc(100vh-300px)]">
-           
-                <title>ToyTopia | Community Hub</title>
-            
+  const features = [
+    {
+      icon: <FaUsers className="text-indigo-600 text-5xl mb-6 mx-auto" />,
+      title: 'Discussion Forums',
+      description: 'Engage in meaningful conversations, ask questions, and share your experience with educational toys.',
+    },
+    {
+      icon: <FaCalendarAlt className="text-yellow-500 text-5xl mb-6 mx-auto" />,
+      title: 'Upcoming Events',
+      description: 'Stay updated with local toy fairs, workshops, and meetups for kids and parents.',
+    },
+    {
+      icon: <FaStar className="text-red-500 text-5xl mb-6 mx-auto" />,
+      title: 'Seller Spotlight',
+      description: 'Discover featured sellers and learn about their creative stories and unique toy collections.',
+    }
+  ];
 
-            <div 
-                className="text-center bg-base-200 p-10 rounded-lg shadow-lg mb-12"
-                data-aos="fade-down"
-                data-aos-duration="1000" 
+  return (
+    <div className="min-h-screen bg-gray-50">
+      
+      <section className="bg-indigo-50 py-32 px-4 text-center rounded-b-3xl shadow-md">
+        <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
+          Welcome to the <span className="text-indigo-600">ToyTopia Community</span>
+        </h1>
+        <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-700">
+          Hi, <span className="font-bold">{user?.displayName || 'Member'}</span>! Connect with parents, toy enthusiasts, and local sellers in our vibrant community space.
+        </p>
+      </section>
+
+      <section className="py-28 px-4">
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-20">
+          Explore <span className="text-indigo-600">Community Features</span>
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-3xl shadow-lg p-12 hover:shadow-2xl transform hover:-translate-y-6 transition-all border border-gray-100"
             >
-                <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
-                    Welcome to the ToyTopia Community!
-                </h2>
-                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                    Hi, <span className="font-bold">{user?.displayName || 'Member'}</span>! 
-                    This is our exclusive space for parents and toy lovers to connect.
-                </p>
+              {feature.icon}
+              <h3 className="text-3xl font-bold mb-4 text-center">{feature.title}</h3>
+              <p className="text-gray-700 text-center text-lg">{feature.description}</p>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <div 
-                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2 border-gray-200"
-                    data-aos="fade-up"
-                    data-aos-delay="100" 
-                >
-                    <div className="card-body">
-                        <h3 className="card-title text-2xl">Discussion Forums</h3>
-                        <p>Ask questions, share tips on educational toys, or discuss your favorite local sellers.</p>
-                        <div className="card-actions justify-end mt-4">
-                            <button className="btn btn-primary">Browse Forums</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div 
-                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2 border-gray-200"
-                    data-aos="fade-up" 
-                    data-aos-delay="200"
-                >
-                    <div className="card-body">
-                        <h3 className="card-title text-2xl">Upcoming Events</h3>
-                        <p>Check out the upcoming local toy fairs, workshops for kids, and community meetups.</p>
-                        <div className="card-actions justify-end mt-4">
-                            <button className="btn btn-primary btn-outline">View Calendar</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div 
-                    className="card bg-base-100 shadow-xl border transition-transform hover:-translate-y-2 border-gray-200"
-                    data-aos="fade-up" 
-                    data-aos-delay="300"
-                >
-                    <div className="card-body">
-                        <h3 className="card-title text-2xl">Seller Spotlight</h3>
-                        <p>This week, we are featuring "Crafty Creations" by Jane Doe. Learn their story!</p>
-                        <div className="card-actions justify-end mt-4">
-                            <button className="btn btn-primary btn-outline">Read More</button>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+          ))}
         </div>
-    );
+      </section>
+
+      <section className="py-28 px-4 text-center bg-indigo-600 text-white rounded-t-3xl shadow-inner">
+        <h2 className="text-4xl md:text-5xl font-bold mb-6">
+          Join <span className="text-yellow-400">Our Community</span>
+        </h2>
+        <p className="max-w-2xl mx-auto mb-10 text-lg md:text-xl">
+          Be a part of ToyTopia! Share, learn, and enjoy the joy of toys with fellow parents and enthusiasts.
+        </p>
+        <a
+          href="/register"
+          className="inline-block bg-yellow-400 hover:bg-yellow-500 text-indigo-900 font-semibold px-12 py-4 rounded-2xl shadow-lg transition-all"
+        >
+          Get Started
+        </a>
+      </section>
+    </div>
+  );
 };
 
 export default Community;

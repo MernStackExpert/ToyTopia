@@ -9,7 +9,16 @@
     "availableQuantity": 75,
     "description": "A timeless set of colorful Lego bricks that encourages creativity and problem-solving. Kids can build anything they imagine, from houses to vehicles.",
     "pictureURL": "https://rokbucket.rokomari.io/ProductNew20190903/260X372/LEGO_10696_Classic_Medium_CreaCreative_B-LEGO-a6ab3-434335.png",
-    "subCategory": "Building Blocks"
+    "subCategory": "Building Blocks",
+    "ageRange": "4-12 years",
+    "material": "Plastic",
+    "weight": "1.2kg",
+    "dimensions": "30x20x10cm",
+    "colorOptions": ["Red","Blue","Yellow","Green"],
+    "brand": "Lego",
+    "releaseDate": "2020-05-15",
+    "warranty": "2 years",
+    "bestSeller": true
   },
   {
     "toyId": 2,
@@ -21,7 +30,16 @@
     "availableQuantity": 50,
     "description": "A high-speed remote-controlled racing car with rechargeable batteries and durable wheels for smooth driving on all surfaces.",
     "pictureURL": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8yDLMiQ2maMwYHRd8rOIFOCFNDO_gxaQrNg&s",
-    "subCategory": "Remote Control"
+    "subCategory": "Remote Control",
+    "ageRange": "6-14 years",
+    "material": "Plastic & Metal",
+    "weight": "0.8kg",
+    "dimensions": "25x12x10cm",
+    "colorOptions": ["Red","Blue","Black"],
+    "brand": "Speedy Toys",
+    "releaseDate": "2021-03-10",
+    "warranty": "1 year",
+    "bestSeller": true
   },
   {
     "toyId": 3,
@@ -33,7 +51,16 @@
     "availableQuantity": 35,
     "description": "A luxury Barbie Dreamhouse set with accessories, furniture, and dolls to inspire imaginative play.",
     "pictureURL": "https://m.media-amazon.com/images/I/71twkJjbbFL._AC_UF1000,1000_QL80_.jpg",
-    "subCategory": "Dolls & Accessories"
+    "subCategory": "Dolls & Accessories",
+    "ageRange": "5-12 years",
+    "material": "Plastic & Fabric",
+    "weight": "3.5kg",
+    "dimensions": "70x40x80cm",
+    "colorOptions": ["Pink","Purple","White"],
+    "brand": "Barbie",
+    "releaseDate": "2019-11-05",
+    "warranty": "1 year",
+    "bestSeller": true
   },
   {
     "toyId": 4,
@@ -45,7 +72,16 @@
     "availableQuantity": 60,
     "description": "An ultimate Hot Wheels track set with loops and jump ramps for an exciting racing experience.",
     "pictureURL": "https://i5.walmartimages.com/seo/Hot-Wheels-Track-Set-with-5-Crash-Zones-Motorized-Booster-for-Kids-5-Years-up_372656a7-d5a8-408e-b457-9c037fa19981.a3aef4f7d48721fc2bc9b8794f60686a.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF",
-    "subCategory": "Vehicles"
+    "subCategory": "Vehicles",
+    "ageRange": "5-12 years",
+    "material": "Plastic & Metal",
+    "weight": "2.8kg",
+    "dimensions": "80x50x20cm",
+    "colorOptions": ["Red","Blue","Orange"],
+    "brand": "Hot Wheels",
+    "releaseDate": "2020-09-12",
+    "warranty": "1 year",
+    "bestSeller": true
   },
   {
     "toyId": 5,
@@ -57,7 +93,16 @@
     "availableQuantity": 120,
     "description": "A soft, cuddly teddy bear plush perfect for gifting and comforting your little one.",
     "pictureURL": "https://m.media-amazon.com/images/I/51QCkCjeY7L._AC_UF1000,1000_QL80_.jpg",
-    "subCategory": "Soft Toys"
+    "subCategory": "Soft Toys",
+    "ageRange": "0-6 years",
+    "material": "Plush & Cotton",
+    "weight": "0.5kg",
+    "dimensions": "25x15x15cm",
+    "colorOptions": ["Brown","White","Pink"],
+    "brand": "Cuddle Corner",
+    "releaseDate": "2018-07-20",
+    "warranty": "6 months",
+    "bestSeller": true
   },
   {
     "toyId": 6,
@@ -69,7 +114,16 @@
     "availableQuantity": 90,
     "description": "Powerful foam dart blaster with long-range shooting and quick reload action.",
     "pictureURL": "https://cdn.ae1stcry.com/brainbees/images/products/438x531/69a80ae3a3ce0a.webp",
-    "subCategory": "Guns & Action Toys"
+    "subCategory": "Guns & Action Toys",
+    "ageRange": "8-14 years",
+    "material": "Plastic & Foam",
+    "weight": "0.7kg",
+    "dimensions": "40x8x15cm",
+    "colorOptions": ["Blue","Orange"],
+    "brand": "Nerf",
+    "releaseDate": "2021-01-15",
+    "warranty": "1 year",
+    "bestSeller": false
   },
   {
     "toyId": 7,
@@ -81,7 +135,16 @@
     "availableQuantity": 80,
     "description": "A beautiful wooden train set that includes tracks, engines, and carriages for endless fun.",
     "pictureURL": "https://m.media-amazon.com/images/I/71hD8J+PGKL._AC_SL1500_.jpg",
-    "subCategory": "Classic Toys"
+    "subCategory": "Classic Toys",
+    "ageRange": "3-8 years",
+    "material": "Wood",
+    "weight": "2.5kg",
+    "dimensions": "60x30x15cm",
+    "colorOptions": ["Natural Wood","Red","Blue"],
+    "brand": "Classic Kids",
+    "releaseDate": "2019-09-10",
+    "warranty": "1 year",
+    "bestSeller": false
   },
   {
     "toyId": 8,
@@ -93,7 +156,16 @@
     "availableQuantity": 95,
     "description": "A detailed 12-inch Spider-Man action figure with flexible joints and web accessories.",
     "pictureURL": "https://www.kroger.com/product/images/large/back/0501099394349",
-    "subCategory": "Action Figures"
+    "subCategory": "Action Figures",
+    "ageRange": "6-12 years",
+    "material": "Plastic",
+    "weight": "0.6kg",
+    "dimensions": "30x10x5cm",
+    "colorOptions": ["Red","Blue","Black"],
+    "brand": "Marvel",
+    "releaseDate": "2020-12-05",
+    "warranty": "1 year",
+    "bestSeller": true
   },
   {
     "toyId": 9,
@@ -105,6 +177,15 @@
     "availableQuantity": 110,
     "description": "A creative dough set with molds, rollers, and cutters to make fun shapes and characters.",
     "pictureURL": "https://m.media-amazon.com/images/I/51kQ5hjmnXL._AC_UF894,1000_QL80_.jpg",
-    "subCategory": "Arts & Crafts"
+    "subCategory": "Arts & Crafts",
+    "ageRange": "3-10 years",
+    "material": "Modeling Clay & Plastic",
+    "weight": "0.9kg",
+    "dimensions": "25x20x10cm",
+    "colorOptions": ["Red","Blue","Green","Yellow"],
+    "brand": "Play-Doh",
+    "releaseDate": "2018-04-20",
+    "warranty": "6 months",
+    "bestSeller": false
   }
 ]

@@ -1,88 +1,131 @@
 // src/contexts/AuthProvider.jsx
-
-import {useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signInWithPopup,
-    GoogleAuthProvider,
-    signOut,
-    onAuthStateChanged,
-    updateProfile,
-    sendPasswordResetEmail 
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
+  signOut,
+  onAuthStateChanged,
+  updateProfile,
+  sendPasswordResetEmail
 } from 'firebase/auth';
-
 import { auth } from '../Firebase/firebase.config';
-
 import { AuthContext } from './AuthContext';
 
 const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true); 
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    const createUser = (email, password) => {
-        setLoading(true);
-        return createUserWithEmailAndPassword(auth, email, password);
-    };
+  // ✅ Create new user
+  const createUser = (email, password) => {
+    setLoading(true);
+    return createUserWithEmailAndPassword(auth, email, password)
+      .then((result) => {
+        setUser(result.user);
+        setLoading(false);
+        return result.user;
+      })
+      .catch((error) => {
+        setLoading(false);
+        throw error;
+      });
+  };
 
-    const signIn = (email, password) => {
-        setLoading(true);
-        return signInWithEmailAndPassword(auth, email, password);
-    };
+  // ✅ Sign In (with Email & Password)
+  const signIn = (email, password) => {
+    setLoading(true);
+    return signInWithEmailAndPassword(auth, email, password)
+      .then((result) => {
+        setUser(result.user);
+        setLoading(false);
+        return result.user;
+      })
+      .catch((error) => {
+        setLoading(false);
+        throw error;
+      });
+  };
 
-    const googleSignIn = () => {
-        setLoading(true);
-        return signInWithPopup(auth, googleProvider);
-    };
+  // ✅ Google Sign In
+  const googleSignIn = () => {
+    setLoading(true);
+    return signInWithPopup(auth, googleProvider)
+      .then((result) => {
+        setUser(result.user);
+        setLoading(false);
+        return result.user;
+      })
+      .catch((error) => {
+        setLoading(false);
+        throw error;
+      });
+  };
 
-    const logOut = () => {
-        setLoading(true);
-        return signOut(auth);
-    };
+  // ✅ Log Out
+  const logOut = () => {
+    setLoading(true);
+    return signOut(auth)
+      .then(() => {
+        setUser(null);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setLoading(false);
+        throw error;
+      });
+  };
 
-    const updateUserProfile = (name, photo) => {
-        return updateProfile(auth.currentUser, {
-            displayName: name,
-            photoURL: photo
-        });
-    };
+  // ✅ Update profile info
+  const updateUserProfile = (name, photo) => {
+    return updateProfile(auth.currentUser, {
+      displayName: name,
+      photoURL: photo
+    });
+  };
 
-    const resetPassword = (email) => {
-        setLoading(true);
-        return sendPasswordResetEmail(auth, email);
-    }
+  // ✅ Reset password
+  const resetPassword = (email) => {
+    setLoading(true);
+    return sendPasswordResetEmail(auth, email)
+      .then(() => {
+        setLoading(false);
+      })
+      .catch((error) => {
+        setLoading(false);
+        throw error;
+      });
+  };
 
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
-            // console.log('Current User:', currentUser);
-            setLoading(false);
-        });
+  // ✅ Observe user state changes
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+    });
 
-        return () => {
-            return unsubscribe();
-        };
-    }, []);
+    return () => unsubscribe();
+  }, []);
 
-    const authInfo = {
-        user,
-        loading,
-        setLoading,
-        createUser,
-        signIn,
-        googleSignIn,
-        logOut,
-        updateUserProfile,
-        resetPassword
-    };
+  const authInfo = {
+    user,
+    loading,
+    setLoading,
+    createUser,
+    signIn,
+    googleSignIn,
+    logOut,
+    updateUserProfile,
+    resetPassword
+  };
 
-    return (
-        <AuthContext.Provider value={authInfo}>
-            {children}
-        </AuthContext.Provider>
-    );
+  return (
+    <AuthContext.Provider value={authInfo}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;

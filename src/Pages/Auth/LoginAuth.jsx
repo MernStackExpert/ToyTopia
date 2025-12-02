@@ -3,7 +3,7 @@
 import { useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router'; 
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import { FaGoogle } from 'react-icons/fa'; 
+import { FaEye, FaEyeSlash, FaGoogle } from 'react-icons/fa'; 
 import { auth } from './../../Firebase/firebase.config';
 import { AuthContext } from '../../Contexts/AuthContext';
 import { toast } from 'react-toastify';
@@ -11,6 +11,8 @@ import { toast } from 'react-toastify';
 const LoginAuth = () => {
     const { signIn, setLoading } = useContext(AuthContext);
     const [error, setError] = useState('');
+     const [showPassword, setShowPassword] = useState(false); 
+
     
     const [email, setEmail] = useState(''); 
     
@@ -36,8 +38,8 @@ const LoginAuth = () => {
             })
             .catch(err => {
                 console.error(err);
-                setError(err.message);
-                toast.error(err.message);
+                setError("User is Invalid please login valid information !!");
+                toast.error("User is Invalid please login valid information");
             });
     };
 
@@ -80,10 +82,24 @@ const LoginAuth = () => {
                         />
                     </div>
                     
-                    <div className="form-control mt-3">
-                        <label className="label"><span className="label-text">Password</span></label>
-                        <input type="password" name="password" placeholder="Password" className="input input-bordered w-full" required />
-                    </div>
+                     <div className="form-control relative">
+                                      <label className="label">
+                                        <span className="label-text">Password</span>
+                                      </label>
+                                      <input
+                                        type={showPassword ? "text" : "password"}
+                                        name="password"
+                                        placeholder="Password"
+                                        className="input input-bordered w-full"
+                                        required
+                                      />
+                                      <span
+                                        className="absolute top-9 right-4 cursor-pointer z-40"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                      >
+                                        {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                      </span>
+                                    </div>
 
                     {/* Forget Password*/}
                     <label className="label">

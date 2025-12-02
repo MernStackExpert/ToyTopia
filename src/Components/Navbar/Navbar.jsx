@@ -9,14 +9,27 @@ const Navbar = () => {
 
   const links = (
     <>
-      <NavLink className="hover:text-gray-500" to={"/"}>Home</NavLink>
-       
+      <NavLink className="hover:text-[blue]" to={"/"}>
+        Home
+      </NavLink>
+
+      <NavLink className="hover:text-[blue]" to={"/alltoys"}>
+        All Toys
+      </NavLink>
+
       {user && (
         <>
-          <NavLink className="hover:text-gray-500" to="/my-profile">My Profile</NavLink>
-          <NavLink className="hover:text-gray-500" to="/community">Community</NavLink>
+          <NavLink className="hover:text-[blue]" to="/my-profile">
+            My Profile
+          </NavLink>
+          <NavLink className="hover:text-[blue]" to="/community">
+            Community
+          </NavLink>
         </>
       )}
+      <NavLink className="hover:text-[blue]" to={"/about"}>
+        About
+      </NavLink>
     </>
   );
 
@@ -36,8 +49,8 @@ const Navbar = () => {
 
   return (
     <div
-      className="navbar bg-base-100 shadow-lg sticky top-0 z-50 max-w-7xl mx-auto rounded-b-lg"
-      data-aos="fade-down" 
+      className="navbar bg-base-100 shadow-lg  max-w-7xl mx-auto rounded-b-lg"
+      data-aos="fade-down"
       data-aos-duration="1000"
     >
       <div className="navbar-start">
@@ -66,7 +79,12 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">ToyTopia</a>
+        <Link to={"/"} className=" text-xl cursor-pointer">
+        <div class="bg-transparent">
+          <img className="w-35" src="/toytopiaimg.png" alt="Logo" />
+        </div>
+          
+        </Link>
       </div>
 
       <div className="navbar-center hidden lg:flex">
@@ -99,7 +117,7 @@ const Navbar = () => {
             <Link
               to={"/login"}
               onClick={handleLogout}
-              className="btn btn-sm btn-outline"
+              className="btn btn-sm btn-outline bg-indigo-600 hover:bg-indigo-700  text-white"
             >
               Logout
             </Link>

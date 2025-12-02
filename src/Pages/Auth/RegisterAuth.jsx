@@ -59,8 +59,8 @@ const RegisterAuth = () => {
       })
       .catch((err) => {
         console.error(err);
-        setError(err.message);
-        toast.error(err.message);
+        setError("Email Already In Use . Try Another Email.");
+        toast.error("Email Already In Use . Try Another Email.");
       });
   };
 
@@ -147,7 +147,7 @@ googleSignIn()
                     required
                   />
                   <span
-                    className="absolute top-9 right-4 cursor-pointer"
+                    className="absolute top-9 right-4 cursor-pointer z-40"
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? <FaEyeSlash /> : <FaEye />}

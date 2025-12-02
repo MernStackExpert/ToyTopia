@@ -12,7 +12,7 @@ return (
       data-aos="fade-in"
       data-aos-duration="1000" 
     >
-<header>
+<header className='sticky top-0 z-50'>
  <Navbar></Navbar>
 </header>
  <main className='flex-grow'>
